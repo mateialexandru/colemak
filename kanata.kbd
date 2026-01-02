@@ -1,0 +1,66 @@
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defsrc
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  lctl lmet lalt           spc            ralt rmet rctl
+)
+
+(defvar
+  tap-time 150
+  hold-time 200
+)
+
+(defalias
+  ;; Home Row Mods for Colemak
+  ;; Request: Index to Pinky -> Shift, Alt, Ctrl, System
+  
+  ;; Left Hand
+  ;; Index (T) = Shift
+  sft_t (tap-hold $tap-time $hold-time t lsft)
+  ;; Middle (S) = Alt
+  alt_s (tap-hold $tap-time $hold-time s lalt)
+  ;; Ring (R) = Ctrl
+  ctl_r (tap-hold $tap-time $hold-time r lctl)
+  ;; Pinky (A) = System (Meta)
+  met_a (tap-hold $tap-time $hold-time a lmet)
+
+  ;; Right Hand
+  ;; Index (N) = Shift
+  sft_n (tap-hold $tap-time $hold-time n rsft)
+  ;; Middle (E) = Alt
+  alt_e (tap-hold $tap-time $hold-time e ralt)
+  ;; Ring (I) = Ctrl
+  ctl_i (tap-hold $tap-time $hold-time i rctl)
+  ;; Pinky (O) = System (Meta)
+  met_o (tap-hold $tap-time $hold-time o rmet)
+
+  ;; Caps Lock Behavior
+  ;; Tap = Backspace
+  ;; Hold = Escape
+  bsp_esc (tap-hold $tap-time $hold-time bspc esc)
+
+  ;; Layer toggle
+  qwr (layer-switch qwerty)
+  col (layer-switch colemak)
+)
+
+(deflayer colemak
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    f    p    g    j    l    u    y    ;    [    ]    \
+  @bsp_esc @met_a @ctl_r @alt_s @sft_t d    h    @sft_n @alt_e @ctl_i @met_o '    ret
+  lsft z    x    c    v    b    k    m    ,    .    /    rsft
+  lctl lmet lalt           spc            ralt rmet @qwr
+)
+
+(deflayer qwerty
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  lctl lmet lalt           spc            ralt rmet @col
+)
